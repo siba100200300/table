@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Table</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            padding: 32px 16px;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #eaf6ff;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.42), transparent 28%),
+                radial-gradient(circle at 85% 80%, rgba(37, 99, 235, 0.45), transparent 30%),
+                linear-gradient(135deg, #071a33 0%, #0a2d55 48%, #071326 100%);
+        }
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            filter: blur(8px);
+            opacity: 0.55;
+            pointer-events: none;
+        }
+
+        body::before {
+            top: -90px;
+            right: -70px;
+            background: linear-gradient(135deg, #67e8f9, #2563eb);
+        }
+
+        body::after {
+            bottom: -100px;
+            left: -80px;
+            background: linear-gradient(135deg, #2563eb, #38bdf8);
+        }
+
+        .schedule {
+            width: min(1100px, 100%);
+            padding: 18px;
+            border: 1px solid rgba(191, 219, 254, 0.28);
+            border-radius: 28px;
+            background: rgba(15, 54, 92, 0.48);
+            box-shadow:
+                0 24px 60px rgba(2, 12, 27, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(22px) saturate(140%);
+            -webkit-backdrop-filter: blur(22px) saturate(140%);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 8px;
+            table-layout: fixed;
+        }
+
+        th,
+        td {
+            height: 56px;
+            padding: 12px 8px;
+            border: 1px solid rgba(186, 230, 253, 0.16);
+            border-radius: 14px;
+            text-align: center;
+            background: rgba(125, 211, 252, 0.07);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        th {
+            color: #dff5ff;
+            font-weight: 700;
+        }
+
+        thead th,
+        .title {
+            background: linear-gradient(
+                135deg,
+                rgba(56, 189, 248, 0.34),
+                rgba(37, 99, 235, 0.26)
+            );
+        }
+
+        .title {
+            height: 78px;
+            border-radius: 18px;
+            font-size: 28px;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 18px rgba(125, 211, 252, 0.35);
+        }
+
+        .hours {
+            width: 100px;
+            color: #bae6fd;
+            background: rgba(14, 165, 233, 0.16);
+        }
+
+        .break {
+            height: 62px;
+            color: #dbeafe;
+            background: linear-gradient(
+                90deg,
+                rgba(30, 64, 175, 0.32),
+                rgba(14, 165, 233, 0.34),
+                rgba(30, 64, 175, 0.32)
+            );
+            letter-spacing: 4px;
+        }
+
+        td:hover,
+        th:hover {
+            border-color: rgba(125, 211, 252, 0.48);
+            background-color: rgba(56, 189, 248, 0.16);
+            transform: translateY(-1px);
+            transition: 180ms ease;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                place-items: start center;
+            }
+
+            .schedule {
+                overflow-x: auto;
+                padding: 10px;
+                border-radius: 20px;
+            }
+
+            table {
+                min-width: 760px;
+                border-spacing: 5px;
+            }
+
+            .title {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="schedule">
+        <table>
+            <thead>
+                <tr>
+                    <th class="title" colspan="7">Time Table</th>
+                </tr>
+                <tr>
+                    <th class="hours" rowspan="6">Hours</th>
+                    <th>Mon</th>
+                    <th>Tue</th>
+                    <th>Wed</th>
+                    <th>Thur</th>
+                    <th>Fri</th>
+                    <th>Sat</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="2">DBMS</td>
+                    <td>WT</td>
+                    <td>OOAD</td>
+                    <td>JP</td>
+                    <td>OR</td>
+                    <td>COA</td>
+                </tr>
+                <tr>
+                    <td>OR</td>
+                    <td>WT</td>
+                    <td>COA</td>
+                    <td>OOAD</td>
+                    <td>JP</td>
+                </tr>
+                <tr>
+                    <th class="break" colspan="6">LUNCH BREAK</th>
+                </tr>
+                <tr>
+                    <td>DBMS</td>
+                    <td>WT</td>
+                    <td>OOAD</td>
+                    <td>JP</td>
+                    <td>OR</td>
+                    <td>COA</td>
+                </tr>
+                <tr>
+                    <td>DBMS</td>
+                    <td>OR</td>
+                    <td>WT</td>
+                    <td>COA</td>
+                    <td>OOAD</td>
+                    <td>JP</td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>
